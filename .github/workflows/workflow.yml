@@ -1,0 +1,29 @@
+name: Java CI with Maven (Bai 8)
+
+on:
+  push:
+    branches: [ "main", "feature-*" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build with Maven (Checkstyle & Package)
+        # Lệnh này sẽ chạy cả check lỗi định dạng và thử đóng gói file JAR
+        run: mvn clean package
+
+      - name: Check if JAR exists
+        # Bước này để xác nhận trên GitHub là file JAR đã được tạo ra thành công
+        run: ls target/*.jar
